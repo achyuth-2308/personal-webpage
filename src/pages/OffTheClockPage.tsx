@@ -1,11 +1,12 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
-import { Music2, Shield, Award as AwardIcon, ArrowDown, Disc as CricketIcon } from 'lucide-react';
+import { Music2, Shield, Award as AwardIcon, ArrowDown, Disc as CricketIcon, Footprints } from 'lucide-react';
 import { Footer } from '@/components/portfolio/Footer';
 import { MusicSection } from './MusicPage';
 import { NccSection } from './NccSection';
 import { AwardsSection } from './AwardsPage';
 import { CricketSection } from './CricketSection';
+import { RunningSection } from './RunningPage';
 
 const chapters = [
   {
@@ -45,8 +46,20 @@ const chapters = [
     line: 'bg-emerald-300',
   },
   {
-    id: 'awards',
+    id: 'running',
     no: '04',
+    label: 'Running',
+    sub: '10K · Chennai',
+    long: 'The Long Run',
+    icon: Footprints,
+    tint: 'text-rose-400',
+    accent: 'rose',
+    glow: 'bg-rose-400/[0.08]',
+    line: 'bg-rose-400',
+  },
+  {
+    id: 'awards',
+    no: '05',
     label: 'Honours',
     sub: 'World record & shelf',
     long: 'The Shelf',
@@ -118,10 +131,10 @@ function OffTheClockHero() {
             </span>
           </div>
           <span className="hidden sm:inline text-[10px] font-mono uppercase tracking-[0.3em] text-muted-foreground">
-            Vol. IV · Music · Service · Cricket · Honours
+            Vol. V · Music · Service · Cricket · Running · Honours
           </span>
           <span className="text-[10px] font-mono uppercase tracking-[0.3em] text-muted-foreground">
-            Four Chapters
+            Five Chapters
           </span>
         </motion.div>
 
@@ -152,11 +165,10 @@ function OffTheClockHero() {
               transition={{ duration: 0.7, delay: 0.25 }}
               className="mt-8 text-muted-foreground text-base md:text-lg leading-relaxed max-w-2xl"
             >
-              Four threads have run in parallel to the engineering work — South
-              Indian Carnatic music on the keyboard, three years in khakis with
-              the National Cadet Corps, weekend cricket as a right-arm medium
-              pacer, and a quiet shelf of awards picked up along the way. Each
-              one is its own chapter below.
+              Outside work, there&rsquo;s Carnatic music on the keyboard, time in
+              the National Cadet Corps, weekend cricket, and runs that add up
+              one day at a time. The occasional race gives those miles a finish
+              line; a few honours belong here too. Each has its own chapter.
             </motion.p>
           </div>
 
@@ -173,7 +185,7 @@ function OffTheClockHero() {
                   Index
                 </span>
                 <span className="font-mono text-[10px] tracking-[0.3em] uppercase text-muted-foreground">
-                  Pg. 1 — 4
+                  Pg. 1 — 5
                 </span>
               </div>
               <ul className="space-y-3">
@@ -209,7 +221,7 @@ function OffTheClockHero() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.45 }}
-          className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5"
+          className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 md:gap-5"
         >
           {chapters.map((c, i) => {
             const Icon = c.icon;
@@ -336,9 +348,15 @@ export default function OffTheClockPage() {
         <CricketSection withHero={true} />
       </div>
 
-      {/* Chapter 04 — Awards / Honours */}
+      {/* Chapter 04 — Running */}
+      <div id="running" className="scroll-mt-16">
+        <ChapterDivider number="04" label="The Long Run" tint="text-rose-400" line="bg-rose-400" />
+        <RunningSection />
+      </div>
+
+      {/* Chapter 05 — Awards / Honours */}
       <div id="awards" className="scroll-mt-16">
-        <ChapterDivider number="04" label="The Shelf" tint="text-primary" line="bg-primary" />
+        <ChapterDivider number="05" label="The Shelf" tint="text-primary" line="bg-primary" />
         <AwardsSection withFeatured={false} />
       </div>
 
