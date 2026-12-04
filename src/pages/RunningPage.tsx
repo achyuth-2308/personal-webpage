@@ -38,7 +38,7 @@ export function RunningSection() {
 
   return (
     <>
-      <section id="running" className="scroll-mt-16 border-t border-border px-4 py-16 md:py-20">
+      <section className="border-t border-border px-4 py-16 md:py-20">
         <div className="mx-auto max-w-7xl">
           <motion.div
             initial={{ opacity: 0, y: reduceMotion ? 0 : 18 }}
