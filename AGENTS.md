@@ -1,2 +1,3 @@
 - Scope the self-hosted heavy display face to the homepage's main heading; keep the shared typography unchanged so other portfolio pages retain their established hierarchy.
 - Keep hobby-specific content in page-level sections and register each section in the off-the-clock chapter index so intentional navigation stays in sync.
+- Store public contact submissions through a validated edge function in an RLS-protected table; keep visitor reads disabled so private messages remain owner-only.

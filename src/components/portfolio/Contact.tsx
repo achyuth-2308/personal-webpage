@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { Send, Mail, MapPin, Github, Linkedin } from 'lucide-react';
 import { personalInfo } from '@/data/portfolio';
 import { useToast } from '@/hooks/use-toast';
+import { supabase } from '@/integrations/supabase/client';
 
 const contactSchema = z.object({
   name: z.string().trim().min(2, 'Name must be at least 2 characters').max(100, 'Name must be 100 characters or fewer'),
@@ -60,15 +61,34 @@ export function Contact() {
     }
 
     setIsSubmitting(true);
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    try {
+      const { error } = await supabase.functions.invoke('contact-submission', {
+        body: result.data,
+      });
 
-    toast({
-      title: "Message sent!",
-      description: "Thanks for reaching out. I'll get back to you soon!",
-    });
+      if (error) {
+        toast({
+          title: "Couldn't send your message",
+          description: 'Please try again or email me directly at achyuth2004@gmail.com.',
+          variant: 'destructive',
+        });
+        return;
+      }
 
-    setFormData({ name: '', email: '', subject: '', message: '' });
-    setIsSubmitting(false);
+      toast({
+        title: 'Message received',
+        description: 'Thanks for reaching out. Your message has been recorded.',
+      });
+      setFormData({ name: '', email: '', subject: '', message: '' });
+    } catch {
+      toast({
+        title: "Couldn't send your message",
+        description: 'Please try again or email me directly at achyuth2004@gmail.com.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
 

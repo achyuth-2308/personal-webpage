@@ -1,6 +1,14 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Send, Mail, MapPin, ArrowUpRight } from 'lucide-react';
+import { z } from 'zod';
+import { supabase } from '@/integrations/supabase/client';
+
+const contactSchema = z.object({
+  name: z.string().trim().min(2).max(100),
+  email: z.string().trim().email().max(255),
+  message: z.string().trim().min(10).max(2000),
+});
 
 export function Contact() {
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
@@ -8,12 +16,30 @@ export function Contact() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const parsed = contactSchema.safeParse(formState);
+    if (!parsed.success) {
+      alert(parsed.error.issues[0]?.message ?? 'Please check your message.');
+      return;
+    }
+
     setIsSubmitting(true);
-    // Simulate form submission
-    await new Promise((r) => setTimeout(r, 1000));
-    setIsSubmitting(false);
-    setFormState({ name: '', email: '', message: '' });
-    alert('Message sent! (Demo)');
+    try {
+      const { error } = await supabase.functions.invoke('contact-submission', {
+        body: { ...parsed.data, subject: 'Website inquiry' },
+      });
+
+      if (error) {
+        alert('Your message could not be recorded. Please try again or email me directly.');
+        return;
+      }
+
+      setFormState({ name: '', email: '', message: '' });
+      alert('Message received. Your message has been recorded.');
+    } catch {
+      alert('Your message could not be recorded. Please try again or email me directly.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -87,6 +113,8 @@ export function Contact() {
                 type="text"
                 id="name"
                 value={formState.name}
+                minLength={2}
+                maxLength={100}
                 onChange={(e) => setFormState({ ...formState, name: e.target.value })}
                 className="w-full px-4 py-3 rounded-xl bg-secondary/50 border border-border focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-all"
                 placeholder="Your name"
@@ -99,6 +127,7 @@ export function Contact() {
                 type="email"
                 id="email"
                 value={formState.email}
+                maxLength={255}
                 onChange={(e) => setFormState({ ...formState, email: e.target.value })}
                 className="w-full px-4 py-3 rounded-xl bg-secondary/50 border border-border focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-all"
                 placeholder="you@example.com"
@@ -111,6 +140,8 @@ export function Contact() {
                 id="message"
                 rows={4}
                 value={formState.message}
+                minLength={10}
+                maxLength={2000}
                 onChange={(e) => setFormState({ ...formState, message: e.target.value })}
                 className="w-full px-4 py-3 rounded-xl bg-secondary/50 border border-border focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary transition-all resize-none"
                 placeholder="Tell me about your project..."

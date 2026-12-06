@@ -52,7 +52,7 @@ export default function Contact() {
                   Send a Message
                 </h2>
                 <p className="text-muted-foreground font-light">
-                  Fill out the form below and I'll get back to you within 24-48 hours. {photographerInfo.availability}
+                  Fill out the form below to send your message. {photographerInfo.availability}
                 </p>
               </div>
 

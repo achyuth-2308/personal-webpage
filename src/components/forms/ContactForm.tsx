@@ -22,6 +22,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
+import { supabase } from '@/integrations/supabase/client';
 
 // Validation schema with security best practices
 const contactFormSchema = z.object({
@@ -69,22 +70,16 @@ export function ContactForm() {
     setIsSubmitting(true);
     
     try {
-      // Formspree integration - replace YOUR_FORM_ID with your actual form ID
-      const response = await fetch('https://formspree.io/f/YOUR_FORM_ID', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
+      const { error } = await supabase.functions.invoke('contact-submission', {
+        body: {
           name: data.name,
           email: data.email,
-          projectType: data.projectType,
+          subject: `${data.projectType} inquiry`,
           message: data.message,
-          _subject: `New ${data.projectType} inquiry from ${data.name}`,
-        }),
+        },
       });
 
-      if (!response.ok) {
+      if (error) {
         throw new Error('Failed to send message');
       }
 
@@ -96,7 +91,7 @@ export function ContactForm() {
       setTimeout(() => {
         setIsSuccess(false);
       }, 5000);
-    } catch (error) {
+    } catch {
       form.setError('root', {
         message: 'Failed to send message. Please try again.',
       });
@@ -121,9 +116,9 @@ export function ContactForm() {
         >
           <CheckCircle2 className="size-16 mx-auto text-green-600 dark:text-green-400" />
         </motion.div>
-        <h3 className="text-2xl font-light tracking-wide">Message Sent!</h3>
+        <h3 className="text-2xl font-light tracking-wide">Message Received</h3>
         <p className="text-muted-foreground font-light leading-relaxed">
-          Thank you for reaching out. I'll get back to you as soon as possible.
+          Thank you for reaching out. Your message has been recorded.
         </p>
       </motion.div>
     );
