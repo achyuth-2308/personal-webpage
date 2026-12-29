@@ -3,6 +3,7 @@ import { Github, Linkedin, Mail, ArrowRight, Cpu, Brain, MapPin, Cloud, CircuitB
 import { useNavigate } from 'react-router-dom';
 import { personalInfo } from '@/data/portfolio';
 import profileImage from '@/assets/achyuth-photo.jpg';
+import goldenMonogram from '@/assets/brand/golden-monogram.png.asset.json';
 import { Button } from '@/components/ui/button';
 
 // Custom YouTube icon component
@@ -153,7 +154,11 @@ function MicrocontrollerPanel() {
             <motion.span key={`r-${top}`} className="absolute right-0 h-px bg-primary/60" style={{ top: `${top}%`, width: index % 2 ? '18%' : '26%' }} animate={{ opacity: [0.9, 0.25, 0.9] }} transition={{ duration: 2.6, repeat: Infinity, delay: index * 0.18 }} />
           ))}
           <motion.div animate={{ y: [0, -4, 0] }} transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }} className="absolute inset-[20%] flex flex-col items-center justify-center border border-primary/40 bg-card shadow-inner-glow">
-            <CircuitBoard className="mb-3 h-9 w-9 text-primary" />
+            <img
+              src={goldenMonogram.url}
+              alt="Achyuth Mukund’s golden AM monogram"
+              className="mb-2 h-32 w-32 rounded-full border border-primary/40 bg-background object-cover p-1 shadow-lg sm:h-36 sm:w-36"
+            />
             <span className="font-mono text-xs font-semibold text-foreground">EMBEDDED CORE</span>
             <span className="mt-1 font-mono text-[9px] text-muted-foreground">FIRMWARE · AUTOMATION</span>
           </motion.div>
