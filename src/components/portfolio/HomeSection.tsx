@@ -154,11 +154,7 @@ function MicrocontrollerPanel() {
             <motion.span key={`r-${top}`} className="absolute right-0 h-px bg-primary/60" style={{ top: `${top}%`, width: index % 2 ? '18%' : '26%' }} animate={{ opacity: [0.9, 0.25, 0.9] }} transition={{ duration: 2.6, repeat: Infinity, delay: index * 0.18 }} />
           ))}
           <motion.div animate={{ y: [0, -4, 0] }} transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }} className="absolute inset-[20%] flex flex-col items-center justify-center border border-primary/40 bg-card shadow-inner-glow">
-            <img
-              src={goldenMonogram.url}
-              alt="Achyuth Mukund’s golden AM monogram"
-              className="mb-2 h-32 w-32 rounded-full border border-primary/40 bg-background object-cover p-1 shadow-lg sm:h-36 sm:w-36"
-            />
+            <CircuitBoard className="mb-3 h-9 w-9 text-primary" />
             <span className="font-mono text-xs font-semibold text-foreground">EMBEDDED CORE</span>
             <span className="mt-1 font-mono text-[9px] text-muted-foreground">FIRMWARE · AUTOMATION</span>
           </motion.div>
@@ -199,13 +195,20 @@ export function HomeSection() {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
-                className="flex items-center gap-3 text-xs uppercase tracking-[0.22em] text-muted-foreground mb-6"
+                className="mb-6 flex items-center gap-4"
               >
-                <span className="h-px w-8 bg-border" />
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="w-3 h-3" />
-                  Chennai, India
-                </span>
+                <img
+                  src={goldenMonogram.url}
+                  alt="Achyuth Mukund’s golden AM monogram"
+                  className="h-14 w-14 shrink-0 rounded-full border border-amber-400/70 bg-black object-cover p-0.5 shadow-[0_0_24px_hsl(38_92%_50%/0.18)] sm:h-16 sm:w-16"
+                />
+                <div className="flex flex-col gap-2 text-xs uppercase tracking-[0.22em] text-muted-foreground">
+                  <span className="h-px w-8 bg-border" />
+                  <span className="inline-flex items-center gap-1.5">
+                    <MapPin className="w-3 h-3" />
+                    Chennai, India
+                  </span>
+                </div>
               </motion.div>
 
               {/* The two lines share one color; the type carries the visual emphasis. */}
