@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { Github, Linkedin, Mail, Heart } from 'lucide-react';
 import { personalInfo } from '@/data/portfolio';
 import { Link } from 'react-router-dom';
+import goldenMonogram from '@/assets/brand/golden-monogram.png.asset.json';
 
 // Custom YouTube icon component
 const YouTubeIcon = ({ className }: { className?: string }) => (
@@ -50,14 +51,16 @@ export function Footer() {
     <footer className="py-12 px-4 border-t border-border bg-card/30">
       <div className="max-w-6xl mx-auto">
         {/* Main Footer Content */}
-        <div className="grid md:grid-cols-3 gap-8 mb-8">
+        <div className="mb-8 grid gap-8 md:grid-cols-3">
           {/* Brand */}
           <div>
-            <div className="flex items-center gap-1 text-2xl font-bold mb-4">
-              <span className="text-primary">&lt;</span>
-              <span className="text-foreground">AM</span>
-              <span className="text-primary">/&gt;</span>
-            </div>
+            <img
+              src={goldenMonogram.url}
+              alt="Achyuth Mukund’s golden AM monogram, featuring engineering, music, sport, travel, and automotive details"
+              loading="lazy"
+              decoding="async"
+              className="mb-5 aspect-square w-60 rounded-full border border-amber-400/50 bg-black object-contain p-1 shadow-[0_0_36px_hsl(38_92%_50%/0.12)] sm:w-64 md:w-56 lg:w-72"
+            />
             <p className="text-muted-foreground text-sm mb-4">
               Building intelligent systems at the intersection of IoT, ML, and GenAI.
             </p>

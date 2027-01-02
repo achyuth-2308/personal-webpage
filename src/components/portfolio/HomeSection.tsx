@@ -3,7 +3,6 @@ import { Github, Linkedin, Mail, ArrowRight, Cpu, Brain, MapPin, Cloud, CircuitB
 import { useNavigate } from 'react-router-dom';
 import { personalInfo } from '@/data/portfolio';
 import profileImage from '@/assets/achyuth-photo.jpg';
-import goldenMonogram from '@/assets/brand/golden-monogram.png.asset.json';
 import { Button } from '@/components/ui/button';
 
 // Custom YouTube icon component
@@ -195,20 +194,13 @@ export function HomeSection() {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
-                className="mb-6 flex items-center gap-4"
+                className="mb-6 flex items-center gap-3 text-xs uppercase tracking-[0.22em] text-muted-foreground"
               >
-                <img
-                  src={goldenMonogram.url}
-                  alt="Achyuth Mukund’s golden AM monogram"
-                  className="h-14 w-14 shrink-0 rounded-full border border-amber-400/70 bg-black object-cover p-0.5 shadow-[0_0_24px_hsl(38_92%_50%/0.18)] sm:h-16 sm:w-16"
-                />
-                <div className="flex flex-col gap-2 text-xs uppercase tracking-[0.22em] text-muted-foreground">
-                  <span className="h-px w-8 bg-border" />
-                  <span className="inline-flex items-center gap-1.5">
-                    <MapPin className="w-3 h-3" />
-                    Chennai, India
-                  </span>
-                </div>
+                <span className="h-px w-8 bg-border" />
+                <span className="inline-flex items-center gap-1.5">
+                  <MapPin className="w-3 h-3" />
+                  Chennai, India
+                </span>
               </motion.div>
 
               {/* The two lines share one color; the type carries the visual emphasis. */}
